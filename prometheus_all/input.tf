@@ -24,7 +24,7 @@ variable prometheus_extra_scrape_config { default = "" }
 
 variable influxdb_service_plan { default = "tiny-1_x" }
 
-variable redis_service_instance_id { default = null }
+variable redis_services { default = [] }
 
 variable enabled_modules {
   type = list

@@ -9,11 +9,10 @@ module paas_prometheus_exporter {
 }
 
 module "redis_prometheus_exporter" {
-  source                    = "../redis_prometheus_exporter"
-  count                     = var.redis_service_instance_id == null ? 0 : 1
-  monitoring_instance_name  = var.monitoring_instance_name
-  monitoring_space_id       = data.cloudfoundry_space.monitoring.id
-  redis_service_instance_id = var.redis_service_instance_id
+  source                   = "../redis_prometheus_exporter"
+  monitoring_space_id      = data.cloudfoundry_space.monitoring.id
+  count                    = length(var.redis_services)
+  redis_service_instance   = var.redis_services[count.index]
 }
 
 module influxdb {
@@ -32,7 +31,7 @@ module prometheus {
   monitoring_instance_name           = var.monitoring_instance_name
   monitoring_space_id                = data.cloudfoundry_space.monitoring.id
   paas_prometheus_exporter_endpoint  = module.paas_prometheus_exporter[0].endpoint
-  redis_prometheus_exporter_endpoint = var.redis_service_instance_id == null ? "" : module.redis_prometheus_exporter[0].endpoint
+  other_exporters                    = module.redis_prometheus_exporters 
   influxdb_service_instance_id       = module.influxdb[0].service_instance_id
   alertmanager_endpoint              = contains(var.enabled_modules, "alertmanager") ? module.alertmanager[0].endpoint : ""
   alert_rules                        = var.alert_rules
