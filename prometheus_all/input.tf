@@ -18,6 +18,16 @@ variable grafana_extra_datasources { default = [] }
 variable grafana_google_jwt { default = "" }
 variable grafana_runtime_version { default = "6.5.1" }
 
+variable grafana_elasticsearch_credentials {
+  type = map
+
+  default = {
+    url      = ""
+    username = ""
+    password = ""
+  }
+}
+
 variable prometheus_memory { default = null }
 variable prometheus_disk_quota { default = null }
 variable prometheus_extra_scrape_config { default = "" }
