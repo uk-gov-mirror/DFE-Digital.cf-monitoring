@@ -1,7 +1,8 @@
-output endpoint {
-  value = cloudfoundry_route.redis_exporter.endpoint
-}
-
-output name {
-  value = cloudfoundry_app.redis-exporter.name
+output exporter {
+  value = {
+     endpoint = cloudfoundry_route.redis_exporter.endpoint
+     name     = cloudfoundry_app.redis-exporter.name
+     scheme   = "https"
+     honor_labels = false
+  }
 }

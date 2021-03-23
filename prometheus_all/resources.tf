@@ -1,3 +1,11 @@
+module prometheus_pushgateway {
+  source = "../prometheus_pushgateway"
+  count  = contains(var.enabled_modules, "prometheus_pushgateway") ? 1 : 0
+
+  monitoring_instance_name = var.monitoring_instance_name
+  monitoring_space_id      = data.cloudfoundry_space.monitoring.id
+}
+
 module paas_prometheus_exporter {
   source = "../paas_prometheus_exporter"
   count  = contains(var.enabled_modules, "paas_prometheus_exporter") ? 1 : 0
@@ -28,16 +36,15 @@ module prometheus {
   source = "../prometheus"
   count  = contains(var.enabled_modules, "prometheus") ? 1 : 0
 
-  monitoring_instance_name          = var.monitoring_instance_name
-  monitoring_space_id               = data.cloudfoundry_space.monitoring.id
-  paas_prometheus_exporter_endpoint = module.paas_prometheus_exporter[0].endpoint
-  other_exporters                   = module.redis_prometheus_exporters
-  influxdb_service_instance_id      = module.influxdb[0].service_instance_id
-  alertmanager_endpoint             = contains(var.enabled_modules, "alertmanager") ? module.alertmanager[0].endpoint : ""
-  alert_rules                       = var.alert_rules
-  memory                            = var.prometheus_memory
-  disk_quota                        = var.prometheus_disk_quota
-  extra_scrape_config               = var.prometheus_extra_scrape_config
+  monitoring_instance_name     = var.monitoring_instance_name
+  monitoring_space_id          = data.cloudfoundry_space.monitoring.id
+  exporters                    = concat(module.redis_prometheus_exporters.*.exporter, module.paas_prometheus_exporter.*.exporter, module.prometheus_pushgateway.*.exporter)
+  influxdb_service_instance_id = module.influxdb[0].service_instance_id
+  alertmanager_endpoint        = contains(var.enabled_modules, "alertmanager") ? module.alertmanager[0].endpoint : ""
+  alert_rules                  = var.alert_rules
+  memory                       = var.prometheus_memory
+  disk_quota                   = var.prometheus_disk_quota
+  extra_scrape_config          = var.prometheus_extra_scrape_config
 }
 
 module alertmanager {

@@ -2,9 +2,7 @@ variable monitoring_space_id {}
 
 variable monitoring_instance_name {}
 
-variable paas_prometheus_exporter_endpoint {}
-
-variable other_exporters { default = [] }
+variable exporters { default = [] }
 
 variable alertmanager_endpoint { default = "" }
 
@@ -20,8 +18,7 @@ variable extra_scrape_config { default = "" }
 
 locals {
   template_variable_map = {
-    paas_prometheus_exporter_endpoint = var.paas_prometheus_exporter_endpoint
-    exporters                         = var.other_exporters
+    exporters                         = var.exporters
     alertmanager_endpoint             = var.alertmanager_endpoint
     include_alerting                  = var.alert_rules == "" ? false : true
     include_scrapes                   = var.extra_scrape_config == "" ? false : true

@@ -39,6 +39,7 @@ variable redis_services { default = [] }
 variable enabled_modules {
   type = list
   default = [
+    "prometheus_pushgateway",
     "paas_prometheus_exporter",
     "prometheus",
     "grafana",
