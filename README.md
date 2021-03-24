@@ -13,7 +13,7 @@ and set it up as `SpaceAuditor` on each monitored space.
 - Terraform and the [cloudfoundry plugin](https://registry.terraform.io/providers/cloudfoundry-community/cloudfoundry/latest)
 
 ## Redis Services
-If your application uses REDIS you may want to include a REDIS Metrics Exporter for each instance of REDIS you use. This is accomplised by passing in an array of strings. Each string takes the form
+If your application uses REDIS you may want to include a REDIS Metrics Exporter for each instance of REDIS you use. This is accomplished by passing in an array of strings. Each string takes the form
 of Space/Service, for example
 
 ```
